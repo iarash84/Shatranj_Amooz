@@ -101,20 +101,26 @@ app/build/outputs/apk/debug/app-debug.apk
 
 ```bash
 adb devices
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/debug/app-universal-debug.apk
+```
+
+بیلد برای هر معماری CPU یک APK جدا می‌سازد (arm64-v8a، armeabi-v7a، x86، x86_64) و یک APK یونیورسال هم می‌سازد که روی همه دستگاه‌ها نصب می‌شود. اگر حجم کمتر می‌خواهید، APK معماری دستگاه خود را نصب کنید. برای دیدن معماری دستگاه:
+
+```bash
+adb shell getprop ro.product.cpu.abi
 ```
 
 ## یکپارچه‌سازی و انتشار (CI/CD)
 
 فایل [.github/workflows/android.yml](.github/workflows/android.yml) به‌صورت خودکار کارهای زیر را انجام می‌دهد:
 
-- در هر Push روی شاخه‌های `main` و `master` و هر Pull Request:
+- در هر Push روی شاخه‌های `main` و `master`، هر Pull Request و اجرای دستی:
   - اجرای تست‌های واحد
-  - ساخت APK نسخه debug
-  - بارگذاری APK در بخش Artifacts گیت‌هاب
+  - ساخت APK نسخه debug برای چهار معماری arm64-v8a، armeabi-v7a، x86، x86_64 و یک APK یونیورسال
+  - بارگذاری APKها در بخش Artifacts گیت‌هاب با نام `shatranj-amuz-debug`
 - در هر Push روی تگ نسخه (مثل `v1.0.0`):
-  - ساخت APK نسخه release و امضاشده
-  - ساخت یک GitHub Release و قرار دادن APK در آن
+  - ساخت APKهای نسخه release و امضاشده برای همان چهار معماری و یک APK یونیورسال
+  - ساخت یک GitHub Release و قرار دادن همه APKها در آن
 
 ### تنظیم امضای نسخه release
 
