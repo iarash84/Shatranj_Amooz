@@ -1,0 +1,6 @@
+{
+  "name": "شطرنج‌آموز",
+  "description": "آموزش شطرنج با هوش مصنوعی در ۵ سطح، امتیازدهی هوشمند حرکات، هشدار حرکات از دست رفته و معماهای تاکتیکی",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
