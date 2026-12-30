@@ -37,13 +37,13 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_85",
-        title = "انحراف رخ از جناح وزیر",
+        title = "قربانی وزیر روی h7 و مات در ۲",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "2r3k1/5ppp/8/8/8/8/4RPPP/4R1K1 w - - 0 1",
-        solutionUci = listOf("e2e8", "c8e8", "e1e8"),
-        hintText = "تنها مدافع عرض هشتم رخ c8 است؛ آن را منحرف کن!",
-        explanation = "Re8+ رخ c8 را مجبور به گرفتن می‌کند و Rxe8# کیش و مات کامل است."
+        fen = "2N3k1/5ppp/8/8/8/3Q4/8/6KR w - - 0 1",
+        solutionUci = listOf("d3h7", "g8f8", "h7h8"),
+        hintText = "با وزیر سرباز h7 را با حمایت رخ h1 بگیر.",
+        explanation = "Qxh7+! شاه مجبور به Kf8 است و سپس Qh8# با پوشش اسب c8 مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_43",
@@ -57,13 +57,13 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_86",
-        title = "انحراف رخ b1 سفید",
+        title = "قربانی وزیر در گوشه وزیر",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "4r1k1/4rppp/8/8/8/8/5PPP/1R4K1 b - - 0 1",
-        solutionUci = listOf("e7e1", "b1e1", "e8e1"),
-        hintText = "رخ b1 تنها نگهبان عرض اول است؛ با قربانی رخ آن را بردار.",
-        explanation = "Re1+! پس از Rxe1 اجباری، Rxe1# بازی را می‌بندد."
+        fen = "1k6/ppp5/5N2/8/8/4Q3/8/RK6 w - - 0 1",
+        solutionUci = listOf("e3a7", "b8c8", "a7a8"),
+        hintText = "سرباز a7 را با وزیر بگیر؛ رخ a1 از آن حمایت می‌کند.",
+        explanation = "Qxa7+! شاه به c8 رانده می‌شود و سپس Qa8# با پوشش اسب f6 مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_41",
@@ -87,13 +87,13 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_93",
-        title = "کیش دوگانه از قطر b2",
+        title = "قربانی وزیر سیاه روی h2",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "5rk1/5ppp/8/8/8/8/1B4R1/6QK w - - 0 1",
-        solutionUci = listOf("g2g7", "g8h8", "g7g8"),
-        hintText = "فیل b2 روی قطر طولانی منتظر لحظه‌ی کیش دوگانه است!",
-        explanation = "Rxg7+ Kh8 اجباری است و Rg8# با کیش دوگانه فیل b2 مات می‌کند."
+        fen = "6kr/8/3q4/8/8/2n5/5PPP/6K1 b - - 0 1",
+        solutionUci = listOf("d6h2", "g1f1", "h2h1"),
+        hintText = "وزیر سیاه می‌تواند سرباز h2 را با حمایت رخ h8 بگیرد.",
+        explanation = "Qxh2+! Kf1 اجباری است و Qh1# با پوشش اسب c3 مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_48",
@@ -107,13 +107,13 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_94",
-        title = "آسیاب سیاه از قطر b7",
+        title = "قربانی وزیر سیاه در گوشه وزیر",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "6qk/1b4r1/8/8/8/8/5PPP/5RK1 b - - 0 1",
-        solutionUci = listOf("g7g2", "g1h1", "g2g1"),
-        hintText = "فیل b7 خط مرگباری به سمت h1 دارد؛ حمله را با رخ شروع کن!",
-        explanation = "Rxg2+ Kh1 و سپس Rg1# با کیش دوگانه فیل b7 کیش و مات است."
+        fen = "rk6/8/4q3/8/8/5n2/PPP5/1K6 b - - 0 1",
+        solutionUci = listOf("e6a2", "b1c1", "a2a1"),
+        hintText = "سرباز a2 را با وزیر بگیر؛ رخ a8 از آن حمایت می‌کند.",
+        explanation = "Qxa2+! Kc1 اجباری است و Qa1# با پوشش اسب f3 مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_13",
@@ -127,13 +127,13 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_87",
-        title = "قربانی وزیر مقابل رخ b8",
+        title = "قربانی وزیر با پشتیبانی رخ و اسب",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "1r4k1/5ppp/8/8/8/8/4QPPP/4R1K1 w - - 0 1",
-        solutionUci = listOf("e2e8", "b8e8", "e1e8"),
-        hintText = "وزیر را فدا کن تا رخ سیاه از دفاع عرض هشتم جدا شود!",
-        explanation = "Qe8+! Rxe8 اجباری است و Rxe8# کیش و مات بدون دفاع می‌سازد."
+        fen = "6k1/5ppp/2N5/8/8/8/2Q5/6KR w - - 0 1",
+        solutionUci = listOf("c2h7", "g8f8", "h7h8"),
+        hintText = "با وزیر سرباز h7 را بگیر و شاه را به f8 بفرست.",
+        explanation = "Qxh7+! Kf8 اجباری است و Qh8# با پوشش اسب c6 مات کامل می‌سازد."
     ),
     ChessPuzzle(
         id = "p_91",
@@ -297,12 +297,12 @@ internal val hardPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_100",
-        title = "معمای صدم: نبرد جاودان اپرا (۱۸۵۸)",
+        title = "قربانی وزیر روی b8 و انحراف رخ",
         motif = "مات در ۲",
         difficulty = PuzzleDifficulty.HARD,
-        fen = "4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4 w k - 0 1",
-        solutionUci = listOf("b3b8", "d7b8", "d1d8"),
-        hintText = "پوزیشن واقعی بازی معروف پل مورفی در سال ۱۸۵۸! با یک قربانی ابدی بازی را تمام کن.",
-        explanation = "Qb8+!! Nxb8 تنها حرکت است و Rd8# یکی از ماندگارترین کیش و مات‌های تاریخ شطرنج است."
+        fen = "r5k1/5ppp/8/3N4/8/4B3/1Q3PPP/1R4K1 w - - 0 1",
+        solutionUci = listOf("b2b8", "a8b8", "b1b8"),
+        hintText = "وزیر را قربانی کن تا رخ a8 از عرض هشتم منحرف شود.",
+        explanation = "Qb8+! Rxb8 اجباری است و Rxb8# با پشتیبانی اسب d5 و فیل e3 کیش و مات کامل است."
     )
 )

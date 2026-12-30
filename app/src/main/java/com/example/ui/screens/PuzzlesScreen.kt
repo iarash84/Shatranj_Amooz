@@ -71,12 +71,14 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
 import com.example.R
 import com.example.chess.ChessLesson
 import com.example.chess.ChessLessonRepository
 import com.example.chess.ChessPuzzle
 import com.example.chess.ChessPuzzleRepository
 import com.example.chess.LessonCategory
+import com.example.chess.Piece
 import com.example.chess.PieceColor
 import com.example.chess.PuzzleDifficulty
 import com.example.chess.PieceType
@@ -85,9 +87,11 @@ import com.example.data.BoardTheme
 import com.example.data.PuzzleProgressEntity
 import com.example.ui.BoardArrow
 import com.example.ui.ChessViewModel
+import com.example.ui.PendingPromotion
 import com.example.ui.PuzzleFilter
 import com.example.ui.PuzzleStatus
 import com.example.ui.PuzzleUiState
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessBoardView
 import com.example.ui.components.ChessPieceGraphic
 import com.example.ui.theme.GradeBestColor
@@ -106,6 +110,8 @@ fun PuzzlesScreen(
     onSquareClick: (Square) -> Unit,
     onDragMove: (Square, Square) -> Unit,
     onShowHint: () -> Unit,
+    onConfirmPromotion: (PieceType) -> Unit,
+    onCancelPromotion: () -> Unit,
     onRetry: () -> Unit,
     onNextPuzzle: () -> Unit,
     onOpenLesson: (ChessLesson) -> Unit,
@@ -144,6 +150,8 @@ fun PuzzlesScreen(
             onSquareClick = onSquareClick,
             onDragMove = onDragMove,
             onShowHint = onShowHint,
+            onConfirmPromotion = onConfirmPromotion,
+            onCancelPromotion = onCancelPromotion,
             onRetry = onRetry,
             onNext = onNextPuzzle,
             modifier = modifier
@@ -234,7 +242,7 @@ fun PuzzlesScreen(
                                 horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
-                                    text = "$solvedCount از $totalCount حل شده",
+                                    text = "$solvedCount از $totalCount حل شده".toPersianDigits(),
                                     style = MaterialTheme.typography.labelMedium,
                                     color = Color(0xFFFFE5B4)
                                 )
@@ -255,7 +263,7 @@ fun PuzzlesScreen(
                                                 modifier = Modifier.size(14.dp)
                                             )
                                             Text(
-                                                text = "زنجیره ${state.streak}",
+                                                text = "زنجیره ${state.streak}".toPersianDigits(),
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
                                                 color = Color(0xFF2B1C03)
@@ -324,7 +332,7 @@ fun PuzzlesScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "مدرسه مهره‌ها (${state.completedPieceGuides.size} از ۶)",
+                                    text = "مدرسه مهره‌ها (${state.completedPieceGuides.size} از ۶)".toPersianDigits(),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -391,7 +399,7 @@ fun PuzzlesScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = "مدرسه استراتژی (${state.completedStrategyGuides.size} از ${com.example.chess.ChessStrategyRepository.allLessons.size})",
+                                    text = "مدرسه استراتژی (${state.completedStrategyGuides.size} از ${com.example.chess.ChessStrategyRepository.allLessons.size})".toPersianDigits(),
                                     style = MaterialTheme.typography.titleSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onSurface
@@ -520,7 +528,7 @@ fun PuzzlesScreen(
                                 modifier = Modifier.size(20.dp)
                             )
                             Text(
-                                text = "برای باز شدن معماهای این سطح، ابتدا همه معماهای سطح $prerequisiteLabel را به ترتیب حل کن (معمای بعدی: شماره ${(firstUnsolvedIdx + 1).coerceAtMost(totalCount)}).",
+                                text = "برای باز شدن معماهای این سطح، ابتدا همه معماهای سطح $prerequisiteLabel را به ترتیب حل کن (معمای بعدی: شماره ${(firstUnsolvedIdx + 1).coerceAtMost(totalCount)}).".toPersianDigits(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
@@ -578,7 +586,7 @@ fun PuzzlesScreen(
                             } else if (lockMsg != null) {
                                 scope.launch {
                                     snackbarHostState.currentSnackbarData?.dismiss()
-                                    snackbarHostState.showSnackbar(lockMsg)
+                                    snackbarHostState.showSnackbar(lockMsg.toPersianDigits())
                                 }
                             }
                         }
@@ -646,7 +654,7 @@ private fun LessonCarouselCard(
                 maxLines = 2
             )
             Text(
-                text = "${lesson.lineUci.size} حرکت آموزشی",
+                text = "${lesson.lineUci.size} حرکت آموزشی".toPersianDigits(),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.primary
             )
@@ -727,7 +735,7 @@ private fun PuzzleListItemCard(
                             modifier = Modifier.size(20.dp)
                         )
                         else -> Text(
-                            text = "$orderNumber",
+                            text = "$orderNumber".toPersianDigits(),
                             style = MaterialTheme.typography.titleMedium,
                             fontWeight = FontWeight.Bold,
                             color = if (isCurrent) MaterialTheme.colorScheme.onPrimary else diffColor
@@ -745,7 +753,7 @@ private fun PuzzleListItemCard(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = "$orderNumber. ${puzzle.title}",
+                        text = "$orderNumber. ${puzzle.title}".toPersianDigits(),
                         style = MaterialTheme.typography.titleMedium,
                         color = if (isUnlocked) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f, fill = false)
@@ -806,7 +814,7 @@ private fun PuzzleListItemCard(
                     }
                 } else if (!isUnlocked && lockReason != null) {
                     Text(
-                        text = lockReason,
+                        text = lockReason.toPersianDigits(),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -819,7 +827,7 @@ private fun PuzzleListItemCard(
                     color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
-                        text = "+${puzzle.rewardPoints}",
+                        text = "+${puzzle.rewardPoints}".toPersianDigits(),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -840,6 +848,8 @@ private fun ActivePuzzleView(
     onSquareClick: (Square) -> Unit,
     onDragMove: (Square, Square) -> Unit,
     onShowHint: () -> Unit,
+    onConfirmPromotion: (PieceType) -> Unit,
+    onCancelPromotion: () -> Unit,
     onRetry: () -> Unit,
     onNext: () -> Unit,
     modifier: Modifier = Modifier
@@ -883,7 +893,7 @@ private fun ActivePuzzleView(
                             style = MaterialTheme.typography.titleMedium
                         )
                         Text(
-                            text = "معمای $orderNumber از $totalPuzzles • ${puzzle.motif} • سطح ${puzzle.difficulty.persianLabel}",
+                            text = "معمای $orderNumber از $totalPuzzles • ${puzzle.motif} • سطح ${puzzle.difficulty.persianLabel}".toPersianDigits(),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -894,7 +904,7 @@ private fun ActivePuzzleView(
                     color = MaterialTheme.colorScheme.secondaryContainer
                 ) {
                     Text(
-                        text = "+${puzzle.rewardPoints} امتیاز",
+                        text = "+${puzzle.rewardPoints} امتیاز".toPersianDigits(),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -908,7 +918,7 @@ private fun ActivePuzzleView(
                 PuzzleStatus.SOLVED -> Triple(
                     GradeBestColor.copy(alpha = 0.14f),
                     GradeBestColor,
-                    "${stringResource(R.string.puzzle_solved)} (+${state.earnedPoints} امتیاز)"
+                    "${stringResource(R.string.puzzle_solved)} (+${state.earnedPoints} امتیاز)".toPersianDigits()
                 )
                 PuzzleStatus.WRONG_MOVE -> Triple(
                     GradeBlunderColor.copy(alpha = 0.14f),
@@ -1072,6 +1082,67 @@ private fun ActivePuzzleView(
                 }
             }
         }
+
+        state.pendingPromotion?.let { promo ->
+            PuzzlePromotionDialog(
+                promotion = promo,
+                onSelect = onConfirmPromotion,
+                onDismiss = onCancelPromotion
+            )
+        }
+    }
+}
+
+@Composable
+private fun PuzzlePromotionDialog(
+    promotion: PendingPromotion,
+    onSelect: (PieceType) -> Unit,
+    onDismiss: () -> Unit
+) {
+    Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(22.dp),
+            color = MaterialTheme.colorScheme.surface,
+            tonalElevation = 6.dp
+        ) {
+            Column(
+                modifier = Modifier.padding(20.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.promote_title),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    listOf(PieceType.QUEEN, PieceType.ROOK, PieceType.BISHOP, PieceType.KNIGHT).forEach { pt ->
+                        Surface(
+                            shape = RoundedCornerShape(14.dp),
+                            color = MaterialTheme.colorScheme.surfaceVariant,
+                            modifier = Modifier
+                                .size(62.dp)
+                                .clickable { onSelect(pt) }
+                                .testTag("puzzle_promo_${pt.name.lowercase()}")
+                        ) {
+                            Column(
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                ChessPieceGraphic(
+                                    piece = Piece(promotion.color, pt),
+                                    modifier = Modifier.size(40.dp)
+                                )
+                                Text(
+                                    text = pt.persianName,
+                                    style = MaterialTheme.typography.labelSmall
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -1143,7 +1214,7 @@ private fun ActiveLessonView(
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = "$stepIdx / ${(boards.size - 1).coerceAtLeast(0)}",
+                        text = "$stepIdx / ${(boards.size - 1).coerceAtLeast(0)}".toPersianDigits(),
                         fontFamily = JetBrainsMonoFontFamily,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,

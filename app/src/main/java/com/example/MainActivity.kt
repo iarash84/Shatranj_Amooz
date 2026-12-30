@@ -55,6 +55,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.AppThemeMode
 import com.example.ui.AppTab
 import com.example.ui.ChessViewModel
+import com.example.ui.toPersianDigits
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.PieceGuideScreen
 import com.example.ui.screens.PlayScreen
@@ -143,7 +144,7 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                                 onClick = { viewModel.selectTab(dest.tab) },
                                 icon = {
                                     if (dest.tab == AppTab.STATS && gamificationState.claimableCount > 0) {
-                                        BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}") } }) {
+                                        BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}".toPersianDigits()) } }) {
                                             Icon(
                                                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                                 contentDescription = stringResource(dest.labelRes)
@@ -184,7 +185,7 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                                 onClick = { viewModel.selectTab(dest.tab) },
                                 icon = {
                                     if (dest.tab == AppTab.STATS && gamificationState.claimableCount > 0) {
-                                        BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}") } }) {
+                                        BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}".toPersianDigits()) } }) {
                                             Icon(
                                                 imageVector = if (selected) dest.selectedIcon else dest.unselectedIcon,
                                                 contentDescription = stringResource(dest.labelRes)
@@ -287,6 +288,8 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                                 onSquareClick = viewModel::onPuzzleSquareTapped,
                                 onDragMove = viewModel::onPuzzleDragMove,
                                 onShowHint = viewModel::showPuzzleHint,
+                                onConfirmPromotion = viewModel::confirmPuzzlePromotion,
+                                onCancelPromotion = viewModel::cancelPuzzlePromotion,
                                 onRetry = viewModel::retryActivePuzzle,
                                 onNextPuzzle = viewModel::openNextPuzzle,
                                 onOpenLesson = viewModel::openLesson,

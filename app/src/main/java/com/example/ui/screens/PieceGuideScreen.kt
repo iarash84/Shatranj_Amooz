@@ -88,6 +88,7 @@ import com.example.chess.PieceType
 import com.example.chess.Square
 import com.example.data.BoardTheme
 import com.example.ui.components.ChessBoardView
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessPieceGraphic
 import com.example.ui.components.MiniMoveShapeBadge
 import com.example.ui.components.PieceMovementBoard
@@ -335,7 +336,7 @@ fun PieceGuideScreen(
                             modifier = Modifier.size(16.dp)
                         )
                         Text(
-                            text = "${completedPieces.size} از ${lessons.size}",
+                            text = "${completedPieces.size} از ${lessons.size}".toPersianDigits(),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -786,7 +787,7 @@ fun PieceGuideScreen(
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Text(
-                                            text = "${idx + 1}",
+                                            text = "${idx + 1}".toPersianDigits(),
                                             style = MaterialTheme.typography.labelMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -950,7 +951,7 @@ fun PieceGuideScreen(
                                                     ChessPieceGraphic(piece = sp, modifier = Modifier.size(32.dp))
                                                     Column {
                                                         Text(
-                                                            text = "${spLesson.persianName} (${spLesson.countPerPlayer})",
+                                                            text = "${spLesson.persianName} (${spLesson.countPerPlayer})".toPersianDigits(),
                                                             style = MaterialTheme.typography.labelLarge,
                                                             fontWeight = FontWeight.Bold,
                                                             color = MaterialTheme.colorScheme.onPrimaryContainer

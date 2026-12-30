@@ -177,13 +177,13 @@ internal val mediumPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_75",
-        title = "سیخ فیل روی شاه و وزیر",
-        motif = "سیخ",
+        title = "چنگال اسب روی وزیر و شاه",
+        motif = "چنگال اسب",
         difficulty = PuzzleDifficulty.MEDIUM,
-        fen = "7q/6k1/8/8/8/8/5B2/6K1 w - - 0 1",
-        solutionUci = listOf("f2d4"),
-        hintText = "فیل می‌تواند شاه سیاه را مجبور به کنار رفتن کند و وزیر را ببرد!",
-        explanation = "Bd4+ روی قطر طولانی a1-h8 سیخ مرگباری روی شاه g7 و وزیر h8 می‌زند."
+        fen = "2q3k1/5ppp/6N1/8/8/8/5PPP/6K1 w - - 0 1",
+        solutionUci = listOf("g6e7"),
+        hintText = "اسب می‌تواند همزمان شاه g8 را کیش بدهد و وزیر c8 را هدف بگیرد!",
+        explanation = "Ne7+ یک چنگال دقیق روی شاه g8 و وزیر c8 می‌زند و وزیر سیاه را می‌برد."
     ),
     ChessPuzzle(
         id = "p_39",
@@ -197,13 +197,13 @@ internal val mediumPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_76",
-        title = "سیخ فیل سیاه روی وزیر سفید",
+        title = "سیخ فیل روی وزیر در گوشه",
         motif = "سیخ",
         difficulty = PuzzleDifficulty.MEDIUM,
-        fen = "8/5k2/6b1/8/8/8/6K1/7Q b - - 0 1",
-        solutionUci = listOf("g6e4"),
-        hintText = "قطر طولانی b1-h7 کلید شکار وزیر سفید است!",
-        explanation = "Be4+ شاه g2 را مجبور به فرار می‌کند و وزیر h1 رایگان به دست می‌آید."
+        fen = "8/3B4/8/1P1k4/8/8/4K3/7q w - - 0 1",
+        solutionUci = listOf("d7c6"),
+        hintText = "فیل را به c6 ببر؛ سرباز b5 از آن حمایت می‌کند و وزیر h1 پشت شاه است!",
+        explanation = "Bc6+ با حمایت سرباز b5 شاه d5 را از سر راه برمی‌دارد و وزیر h1 را شکار می‌کند."
     ),
     ChessPuzzle(
         id = "p_31",

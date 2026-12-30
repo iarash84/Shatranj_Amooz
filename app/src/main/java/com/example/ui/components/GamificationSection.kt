@@ -60,6 +60,7 @@ import com.example.gamification.BadgeStatus
 import com.example.gamification.GamificationUiState
 import com.example.gamification.MissionPeriod
 import com.example.gamification.MissionStatus
+import com.example.ui.toPersianDigits
 import com.example.ui.theme.GradeBestColor
 import com.example.ui.theme.JetBrainsMonoFontFamily
 
@@ -135,7 +136,7 @@ fun HomeRankBannerCard(
                                 color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
                             ) {
                                 Text(
-                                    text = "سطح ${state.rank.level}",
+                                    text = "سطح ${state.rank.level}".toPersianDigits(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary,
                                     fontWeight = FontWeight.Bold,
@@ -143,7 +144,7 @@ fun HomeRankBannerCard(
                                 )
                             }
                         }
-                        val nextLabel = state.rank.nextXp?.let { "${state.xp} از $it XP" } ?: "${state.xp} XP (بالاترین لقب)"
+                        val nextLabel = (state.rank.nextXp?.let { "${state.xp} از $it XP" } ?: "${state.xp} XP (بالاترین لقب)").toPersianDigits()
                         Text(
                             text = nextLabel,
                             fontFamily = JetBrainsMonoFontFamily,
@@ -170,7 +171,7 @@ fun HomeRankBannerCard(
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
-                                text = "${state.claimableCount} پاداش",
+                                text = "${state.claimableCount} پاداش".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF2B1C03)
@@ -194,7 +195,7 @@ fun HomeRankBannerCard(
                                 modifier = Modifier.size(15.dp)
                             )
                             Text(
-                                text = "${state.streakDays} روز",
+                                text = "${state.streakDays} روز".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -329,7 +330,7 @@ fun GamificationStatsSection(
                                 color = MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "سطح ${state.rank.level} • ${state.unlockedBadgesCount} از ${state.badges.size} نشان فعال",
+                                text = "سطح ${state.rank.level} • ${state.unlockedBadgesCount} از ${state.badges.size} نشان فعال".toPersianDigits(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -352,7 +353,7 @@ fun GamificationStatsSection(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "${state.streakDays} روز",
+                                text = "${state.streakDays} روز".toPersianDigits(),
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
@@ -376,13 +377,13 @@ fun GamificationStatsSection(
                         horizontalArrangement = Arrangement.SpaceBetween
                     ) {
                         Text(
-                            text = "${state.xp} XP",
+                            text = "${state.xp} XP".toPersianDigits(),
                             fontFamily = JetBrainsMonoFontFamily,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.primary
                         )
-                        val rightText = state.rank.nextXp?.let { "تا لقب بعدی: ${it - state.xp} XP" } ?: "بالاترین لقب شطرنج!"
+                        val rightText = (state.rank.nextXp?.let { "تا لقب بعدی: ${it - state.xp} XP" } ?: "بالاترین لقب شطرنج!").toPersianDigits()
                         Text(
                             text = rightText,
                             style = MaterialTheme.typography.labelSmall,
@@ -433,7 +434,7 @@ fun GamificationStatsSection(
                             color = MaterialTheme.colorScheme.secondary
                         ) {
                             Text(
-                                text = "${state.claimableCount} آماده دریافت",
+                                text = "${state.claimableCount} آماده دریافت".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = Color(0xFF2B1C03),
@@ -523,7 +524,7 @@ fun GamificationStatsSection(
                         modifier = Modifier.size(20.dp)
                     )
                     Text(
-                        text = "نشان‌های افتخار (${state.unlockedBadgesCount}/${state.badges.size})",
+                        text = "نشان‌های افتخار (${state.unlockedBadgesCount}/${state.badges.size})".toPersianDigits(),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -605,7 +606,7 @@ private fun MissionItemRow(
                             modifier = Modifier.size(13.dp)
                         )
                         Text(
-                            text = "+${def.xpReward} XP",
+                            text = "+${def.xpReward} XP".toPersianDigits(),
                             fontFamily = JetBrainsMonoFontFamily,
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
@@ -631,7 +632,7 @@ private fun MissionItemRow(
                 ) {
                     Icon(Icons.Filled.CardGiftcard, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(modifier = Modifier.width(6.dp))
-                    Text("دریافت پاداش (+${def.xpReward} XP)", fontWeight = FontWeight.Bold)
+                    Text("دریافت پاداش (+${def.xpReward} XP)".toPersianDigits(), fontWeight = FontWeight.Bold)
                 }
             } else if (mission.claimed) {
                 Row(
@@ -667,7 +668,7 @@ private fun MissionItemRow(
                             .clip(RoundedCornerShape(3.dp))
                     )
                     Text(
-                        text = "${mission.progress}/${def.target}",
+                        text = "${mission.progress}/${def.target}".toPersianDigits(),
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -720,7 +721,7 @@ private fun BadgeCard(
                     }
                 }
                 Text(
-                    text = "+${badge.definition.xpReward} XP",
+                    text = "+${badge.definition.xpReward} XP".toPersianDigits(),
                     fontFamily = JetBrainsMonoFontFamily,
                     fontSize = 10.sp,
                     fontWeight = FontWeight.Bold,

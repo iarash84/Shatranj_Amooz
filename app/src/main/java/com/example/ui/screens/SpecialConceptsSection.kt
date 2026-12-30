@@ -71,6 +71,7 @@ import com.example.chess.SpecialConceptLesson
 import com.example.chess.Square
 import com.example.data.BoardTheme
 import com.example.ui.BoardArrow
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessBoardView
 import com.example.ui.theme.GradeBestColor
 import com.example.ui.theme.GradeBlunderColor
@@ -531,7 +532,7 @@ fun SpecialConceptsSection(
                         Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer, modifier = Modifier.size(26.dp)) {
                             Box(contentAlignment = Alignment.Center) {
                                 Text(
-                                    text = "${idx + 1}",
+                                    text = "${idx + 1}".toPersianDigits(),
                                     style = MaterialTheme.typography.labelMedium,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onPrimaryContainer

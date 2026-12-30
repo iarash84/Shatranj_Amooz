@@ -67,6 +67,7 @@ import com.example.data.GameRecordEntity
 import com.example.data.PuzzleProgressEntity
 import com.example.gamification.GamificationUiState
 import com.example.ui.GameUiState
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessPieceGraphic
 import com.example.ui.components.HomeRankBannerCard
 
@@ -172,7 +173,7 @@ fun HomeScreen(
                                 modifier = Modifier.size(16.dp)
                             )
                             Text(
-                                text = "$totalPoints",
+                                text = "$totalPoints".toPersianDigits(),
                                 style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
@@ -296,21 +297,21 @@ fun HomeScreen(
                 QuickStatCard(
                     icon = Icons.Filled.SportsEsports,
                     label = "بازی‌ها",
-                    value = "${gameRecords.size}",
+                    value = "${gameRecords.size}".toPersianDigits(),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.weight(1f)
                 )
                 QuickStatCard(
                     icon = Icons.Filled.Extension,
                     label = "معماها",
-                    value = "$solvedCount/$totalPuzzles",
+                    value = "$solvedCount/$totalPuzzles".toPersianDigits(),
                     tint = MaterialTheme.colorScheme.secondary,
                     modifier = Modifier.weight(1f)
                 )
                 QuickStatCard(
                     icon = Icons.Filled.Star,
                     label = "امتیاز کل",
-                    value = "$totalPoints",
+                    value = "$totalPoints".toPersianDigits(),
                     tint = MaterialTheme.colorScheme.tertiary,
                     modifier = Modifier.weight(1f)
                 )
@@ -367,7 +368,7 @@ fun HomeScreen(
                                             color = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
                                         )
                                         Text(
-                                            text = "~${level.estimatedElo}",
+                                            text = "~${level.estimatedElo}".toPersianDigits(),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = if (selected) MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.8f) else MaterialTheme.colorScheme.onSurfaceVariant
                                         )
@@ -470,7 +471,7 @@ fun HomeScreen(
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
-                                    text = "آموزش تصویری • $completedPieceGuidesCount از ۶ مهره",
+                                    text = "آموزش تصویری • $completedPieceGuidesCount از ۶ مهره".toPersianDigits(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -565,7 +566,7 @@ fun HomeScreen(
                                     modifier = Modifier.size(13.dp)
                                 )
                                 Text(
-                                    text = "مبتدی تا پیشرفته • $completedStrategyGuidesCount از ${com.example.chess.ChessStrategyRepository.allLessons.size} درس",
+                                    text = "مبتدی تا پیشرفته • $completedStrategyGuidesCount از ${com.example.chess.ChessStrategyRepository.allLessons.size} درس".toPersianDigits(),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.primary
                                 )
@@ -637,7 +638,7 @@ fun HomeScreen(
                             color = MaterialTheme.colorScheme.secondaryContainer
                         ) {
                             Text(
-                                text = "معمای $dailyPuzzleOrder از $totalPuzzles • +${dailyPuzzle.rewardPoints}",
+                                text = "معمای $dailyPuzzleOrder از $totalPuzzles • +${dailyPuzzle.rewardPoints}".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer,
                                 modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
@@ -685,7 +686,7 @@ fun HomeScreen(
                 Icon(Icons.Filled.Extension, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "مشاهده همه معماهای تاکتیکی ($totalPuzzles معما)",
+                    text = "مشاهده همه معماهای تاکتیکی ($totalPuzzles معما)".toPersianDigits(),
                     style = MaterialTheme.typography.labelLarge
                 )
             }

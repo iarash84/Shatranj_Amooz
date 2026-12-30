@@ -16,23 +16,23 @@ internal val easyPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_51",
-        title = "مات عرض هشتم با رخ گوشه",
+        title = "مات وزیر و سرباز روی h7",
         motif = "مات در ۱",
         difficulty = PuzzleDifficulty.EASY,
-        fen = "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
-        solutionUci = listOf("a1a8"),
-        hintText = "ستون a تا عرض آخر کاملاً باز است؛ رخ را به بالای صفحه برسان.",
-        explanation = "Ra8# شاه سیاه را پشت سربازهای خودی غافلگیر و کیش و مات می‌کند."
+        fen = "6k1/5ppp/6P1/8/1B6/8/8/6KQ w - - 0 1",
+        solutionUci = listOf("h1h7"),
+        hintText = "سرباز g6 از خانه h7 حمایت می‌کند؛ وزیر را به h7 ببر.",
+        explanation = "Qxh7# با حمایت سرباز g6 و کنترل f8 توسط فیل b4، مات کامل می‌سازد."
     ),
     ChessPuzzle(
         id = "p_56",
-        title = "مات سریع از ستون d",
+        title = "مات وزیر در گوشه وزیر",
         motif = "مات در ۱",
         difficulty = PuzzleDifficulty.EASY,
-        fen = "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
-        solutionUci = listOf("d1d8"),
-        hintText = "کل ستون d خالی است؛ با رخ به خانه d8 برو.",
-        explanation = "Rd8# یک کیش و مات ساده و کلاسیک در عرض آخر می‌سازد."
+        fen = "k7/pp6/2K5/8/8/8/8/1Q6 w - - 0 1",
+        solutionUci = listOf("b1b7"),
+        hintText = "شاه سفید c6 از خانه b7 محافظت می‌کند؛ وزیر را به b7 ببر.",
+        explanation = "Qxb7# با حمایت شاه c6، شاه سیاه را در گوشه a8 مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_04",
@@ -136,13 +136,13 @@ internal val easyPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_57",
-        title = "یورش وزیر سیاه از a2",
+        title = "مات وزیر در گوشه سیاه",
         motif = "مات در ۱",
         difficulty = PuzzleDifficulty.EASY,
-        fen = "6k1/5ppp/8/8/8/8/q4PPP/6K1 b - - 0 1",
-        solutionUci = listOf("a2a1"),
-        hintText = "عرض اول سفید کاملاً خالی است؛ وزیر را به a1 ببر.",
-        explanation = "Qa1# با استفاده از ضعف عرض اول سفید فوری مات می‌کند."
+        fen = "7k/6pp/8/8/3Q4/8/8/6K1 w - - 0 1",
+        solutionUci = listOf("d4d8"),
+        hintText = "عرض هشتم تا گوشه h8 باز است؛ وزیر را به d8 ببر.",
+        explanation = "Qd8# با بستن عرض هشتم، شاه سیاه h8 را مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_27",
@@ -246,13 +246,13 @@ internal val easyPuzzles: List<ChessPuzzle> = listOf(
     ),
     ChessPuzzle(
         id = "p_62",
-        title = "وزیر با پشتیبانی سرباز پیشرفته",
+        title = "مات رخ در گوشه وزیر",
         motif = "مات در ۱",
         difficulty = PuzzleDifficulty.EASY,
-        fen = "5rk1/5ppp/5P2/8/8/6Q1/5PPP/6K1 w - - 0 1",
-        solutionUci = listOf("g3g7"),
-        hintText = "سرباز f6 مثل یک تکیه‌گاه محکم از خانه g7 دفاع می‌کند.",
-        explanation = "Qxg7# با حمایت سرباز پیشرفته f6 قلعه سیاه را در هم می‌شکند."
+        fen = "k7/pp6/8/8/8/8/8/6KR w - - 0 1",
+        solutionUci = listOf("h1h8"),
+        hintText = "عرض هشتم خالی است؛ رخ را از ستون h به h8 ببر.",
+        explanation = "Rh8# با بستن عرض هشتم، شاه سیاه a8 را پشت سربازهایش مات می‌کند."
     ),
     ChessPuzzle(
         id = "p_21",

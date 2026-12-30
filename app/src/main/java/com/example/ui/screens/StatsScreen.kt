@@ -69,6 +69,7 @@ import com.example.data.GameRecordEntity
 import com.example.data.PuzzleProgressEntity
 import com.example.gamification.GamificationUiState
 import com.example.ui.components.GamificationStatsSection
+import com.example.ui.toPersianDigits
 import com.example.ui.theme.JetBrainsMonoFontFamily
 import com.example.ui.theme.GradeBestColor
 import com.example.ui.theme.GradeBlunderColor
@@ -156,14 +157,14 @@ fun StatsScreen(
                         StatsMetricTile(
                             icon = Icons.Filled.Star,
                             label = stringResource(R.string.total_score),
-                            value = "$totalScore",
+                            value = "$totalScore".toPersianDigits(),
                             accent = MaterialTheme.colorScheme.secondary,
                             modifier = Modifier.weight(1f)
                         )
                         StatsMetricTile(
                             icon = Icons.Filled.Insights,
                             label = "میانگین دقت",
-                            value = "$avgAccuracy%",
+                            value = "$avgAccuracy%".toPersianDigits(),
                             accent = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.weight(1f)
                         )
@@ -172,14 +173,14 @@ fun StatsScreen(
                         StatsMetricTile(
                             icon = Icons.Filled.EmojiEvents,
                             label = stringResource(R.string.games_played),
-                            value = "$totalGames",
+                            value = "$totalGames".toPersianDigits(),
                             accent = GradeBestColor,
                             modifier = Modifier.weight(1f)
                         )
                         StatsMetricTile(
                             icon = Icons.Filled.Extension,
-                            label = "معما (بدون کمک: $solvedWithoutHint)",
-                            value = "$solvedPuzzles / $totalPuzzles",
+                            label = "معما (بدون کمک: $solvedWithoutHint)".toPersianDigits(),
+                            value = "$solvedPuzzles / $totalPuzzles".toPersianDigits(),
                             accent = MaterialTheme.colorScheme.tertiary,
                             modifier = Modifier.weight(1f)
                         )
@@ -251,9 +252,9 @@ fun StatsScreen(
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
-                                LegendDot(GradeBestColor, "${stringResource(R.string.win_label)}: $wins")
-                                LegendDot(GradeInaccuracyColor, "${stringResource(R.string.draw_label)}: $draws")
-                                LegendDot(GradeBlunderColor, "${stringResource(R.string.loss_label)}: $losses")
+                                LegendDot(GradeBestColor, "${stringResource(R.string.win_label)}: $wins".toPersianDigits())
+                                LegendDot(GradeInaccuracyColor, "${stringResource(R.string.draw_label)}: $draws".toPersianDigits())
+                                LegendDot(GradeBlunderColor, "${stringResource(R.string.loss_label)}: $losses".toPersianDigits())
                             }
                         }
                     }
@@ -453,7 +454,7 @@ private fun AccuracyTrendChartCard(records: List<GameRecordEntity>) {
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "روند دقت حرکات (${records.size} بازی اخیر)",
+                    text = "روند دقت حرکات (${records.size} بازی اخیر)".toPersianDigits(),
                     style = MaterialTheme.typography.titleSmall
                 )
                 Surface(
@@ -461,7 +462,7 @@ private fun AccuracyTrendChartCard(records: List<GameRecordEntity>) {
                     color = MaterialTheme.colorScheme.primaryContainer
                 ) {
                     Text(
-                        text = "بهترین: $best%",
+                        text = "بهترین: $best%".toPersianDigits(),
                         fontFamily = JetBrainsMonoFontFamily,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold,
@@ -549,7 +550,7 @@ private fun AccuracyTrendChartCard(records: List<GameRecordEntity>) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "آخرین دقت: $latest%",
+                    text = "آخرین دقت: $latest%".toPersianDigits(),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = lineColor
@@ -608,7 +609,7 @@ private fun GameHistoryCard(
                         style = MaterialTheme.typography.titleSmall
                     )
                     Text(
-                        text = formattedDate,
+                        text = formattedDate.toPersianDigits(),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -624,7 +625,7 @@ private fun GameHistoryCard(
                                 modifier = Modifier.size(13.dp)
                             )
                             Text(
-                                text = "${record.missedOpportunitiesCount} فرصت از دست رفته",
+                                text = "${record.missedOpportunitiesCount} فرصت از دست رفته".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -635,13 +636,13 @@ private fun GameHistoryCard(
 
             Column(horizontalAlignment = Alignment.End) {
                 Text(
-                    text = if (record.finalScore > 0) "+${record.finalScore}" else "${record.finalScore}",
+                    text = (if (record.finalScore > 0) "+${record.finalScore}" else "${record.finalScore}").toPersianDigits(),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = if (record.finalScore >= 0) GradeBestColor else GradeBlunderColor
                 )
                 Text(
-                    text = "دقت ${record.accuracyPercent}%",
+                    text = "دقت ${record.accuracyPercent}%".toPersianDigits(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

@@ -161,6 +161,7 @@ data class PuzzleUiState(
     val lessonMoves: List<Move> = emptyList(),
     val lessonSans: List<String> = emptyList(),
     val sessionSolvedIds: Set<String> = emptySet(),
+    val pendingPromotion: PendingPromotion? = null,
     val isPieceGuideOpen: Boolean = false,
     val completedPieceGuides: Set<PieceType> = emptySet(),
     val isStrategyGuideOpen: Boolean = false,
@@ -276,7 +277,7 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
                 append(" • نشان جدید: ${outcome.newlyUnlockedBadges.joinToString("، ")}")
             }
         }
-        refreshGamification(message = msg)
+        refreshGamification(message = msg.toPersianDigits())
     }
 
     fun dismissRewardBanner() {
@@ -1128,7 +1129,8 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
                 hintSquare = null,
                 hintArrow = null,
                 earnedPoints = 0,
-                isFlipped = puzzle.sideToMove == PieceColor.BLACK
+                isFlipped = puzzle.sideToMove == PieceColor.BLACK,
+                pendingPromotion = null
             )
         }
         _currentTab.value = AppTab.PUZZLES
@@ -1192,8 +1194,17 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
         if (selected != null) {
             val matching = state.legalMovesForSelection.filter { it.to == square }
             if (matching.isNotEmpty()) {
-                val chosen = matching.find { it.promotion == PieceType.QUEEN } ?: matching.first()
-                submitPuzzleMove(chosen)
+                if (matching.any { it.promotion != null }) {
+                    _puzzleState.update {
+                        it.copy(
+                            pendingPromotion = PendingPromotion(selected, square, expectedColor),
+                            selectedSquare = null,
+                            legalMovesForSelection = emptyList()
+                        )
+                    }
+                    return
+                }
+                submitPuzzleMove(matching.first())
                 return
             }
         }
@@ -1221,8 +1232,44 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
 
         val matching = state.board.legalMovesFrom(from).filter { it.to == to }
         if (matching.isEmpty()) return
-        val chosen = matching.find { it.promotion == PieceType.QUEEN } ?: matching.first()
-        submitPuzzleMove(chosen)
+        if (matching.any { it.promotion != null }) {
+            _puzzleState.update {
+                it.copy(
+                    pendingPromotion = PendingPromotion(from, to, puzzle.sideToMove),
+                    selectedSquare = null,
+                    legalMovesForSelection = emptyList()
+                )
+            }
+            return
+        }
+        submitPuzzleMove(matching.first())
+    }
+
+    fun confirmPuzzlePromotion(pieceType: PieceType) {
+        val state = _puzzleState.value
+        val puzzle = state.activePuzzle ?: return
+        val promo = state.pendingPromotion ?: return
+        val move = state.board.legalMovesFrom(promo.from)
+            .find { it.to == promo.to && it.promotion == pieceType }
+        _puzzleState.update { it.copy(pendingPromotion = null) }
+        if (move != null) {
+            submitPuzzleMove(move)
+        }
+    }
+
+    fun cancelPuzzlePromotion() {
+        _puzzleState.update { it.copy(pendingPromotion = null) }
+    }
+
+    private fun forcedMateInTwo(board: ChessBoard, first: Move): Boolean {
+        val after = board.applyMove(first)
+        if (after.getGameStatus() == GameStatus.CHECKMATE) return true
+        val replies = after.generateLegalMoves()
+        if (replies.isEmpty()) return false
+        return replies.all { reply ->
+            val b2 = after.applyMove(reply)
+            b2.generateLegalMoves().any { b2.applyMove(it).getGameStatus() == GameStatus.CHECKMATE }
+        }
     }
 
     private fun submitPuzzleMove(move: Move) {
@@ -1232,10 +1279,31 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
 
         val existing = puzzleProgress.value.find { it.puzzleId == puzzle.id }
 
-        if (move.matchesUci(expectedUci)) {
-            val isCapture = state.board.pieceAt(move.to) != null || move.isEnPassant
-            val nextBoard = state.board.applyMove(move)
-            val nextStep = state.stepIndex + 1
+        val matchesSolution = move.matchesUci(expectedUci)
+        val isCapture = state.board.pieceAt(move.to) != null || move.isEnPassant
+        val nextBoard = state.board.applyMove(move)
+        val givesCheckmate = nextBoard.getGameStatus() == GameStatus.CHECKMATE
+        val isMatePuzzle = puzzle.motif.contains("مات")
+        val alternativeMate = !matchesSolution && isMatePuzzle && givesCheckmate
+        val alternativeForcedMateInTwo = !matchesSolution && isMatePuzzle &&
+            puzzle.solutionUci.size >= 3 && state.stepIndex == 0 && !givesCheckmate &&
+            forcedMateInTwo(state.board, move)
+        val isDiscoveredCheckPuzzle = puzzle.motif.contains("کیش برگردان")
+        val capturesQueen = state.board.pieceAt(move.to)?.type == PieceType.QUEEN
+        val enemyQueenSquare = nextBoard.allPieces()
+            .firstOrNull { it.second.color == puzzle.sideToMove.opposite && it.second.type == PieceType.QUEEN }
+            ?.first
+        val discoveredCheckWinsQueen = !matchesSolution && isDiscoveredCheckPuzzle &&
+            puzzle.solutionUci.size == 1 &&
+            nextBoard.isInCheck(puzzle.sideToMove.opposite) &&
+            (capturesQueen || (enemyQueenSquare != null && nextBoard.isSquareAttacked(enemyQueenSquare, puzzle.sideToMove)))
+
+        if (matchesSolution || alternativeMate || alternativeForcedMateInTwo || discoveredCheckWinsQueen) {
+            val nextStep = when {
+                alternativeMate || discoveredCheckWinsQueen -> puzzle.solutionUci.size
+                alternativeForcedMateInTwo -> 1
+                else -> state.stepIndex + 1
+            }
 
             if (nextStep >= puzzle.solutionUci.size) {
                 // Solved!
@@ -1291,8 +1359,12 @@ class ChessViewModel(application: Application) : AndroidViewModel(application) {
                 }
                 viewModelScope.launch {
                     delay(450)
-                    val replyUci = puzzle.solutionUci.getOrNull(nextStep) ?: return@launch
-                    val replyMove = nextBoard.generateLegalMoves().find { it.matchesUci(replyUci) } ?: return@launch
+                    val replyMove = if (alternativeForcedMateInTwo) {
+                        nextBoard.generateLegalMoves().firstOrNull()
+                    } else {
+                        val replyUci = puzzle.solutionUci.getOrNull(nextStep) ?: return@launch
+                        nextBoard.generateLegalMoves().find { it.matchesUci(replyUci) }
+                    } ?: return@launch
                     val afterReply = nextBoard.applyMove(replyMove)
                     _puzzleState.update {
                         it.copy(

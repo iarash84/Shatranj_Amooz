@@ -57,6 +57,7 @@ import com.example.chess.PieceColor
 import com.example.chess.PieceType
 import com.example.data.BoardTheme
 import com.example.ui.components.ChessBoardView
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessPieceGraphic
 import com.example.ui.components.MiniMoveShapeBadge
 import com.example.ui.theme.GradeBestColor
@@ -148,7 +149,7 @@ fun PieceQuizSection(
                     }
                 }
                 Text(
-                    text = "امتیاز تو: $score از ${questions.size}",
+                    text = "امتیاز تو: $score از ${questions.size}".toPersianDigits(),
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.primary,
                     fontWeight = FontWeight.Bold
@@ -208,7 +209,7 @@ fun PieceQuizSection(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "سؤال ${questionIndex + 1} از ${questions.size}",
+                    text = "سؤال ${questionIndex + 1} از ${questions.size}".toPersianDigits(),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = FontWeight.Bold,
                     color = MaterialTheme.colorScheme.onSurface
@@ -236,7 +237,7 @@ fun PieceQuizSection(
                 ) {
                     Icon(Icons.Filled.Star, contentDescription = null, tint = Color(0xFFB57200), modifier = Modifier.size(15.dp))
                     Text(
-                        text = "$score امتیاز",
+                        text = "$score امتیاز".toPersianDigits(),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurface
@@ -348,7 +349,7 @@ fun PieceQuizSection(
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
-                                        text = "${idx + 1}",
+                                        text = "${idx + 1}".toPersianDigits(),
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = if (isAnswered && isThisCorrect) Color.White else MaterialTheme.colorScheme.onPrimaryContainer

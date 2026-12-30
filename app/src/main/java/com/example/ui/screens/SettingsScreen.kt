@@ -69,6 +69,7 @@ import com.example.data.AppColorTheme
 import com.example.data.AppThemeMode
 import com.example.data.BoardTheme
 import com.example.ui.GameUiState
+import com.example.ui.toPersianDigits
 
 @Composable
 fun SettingsScreen(
@@ -382,7 +383,7 @@ fun SettingsScreen(
                     ) {
                         Icon(Icons.Filled.DeleteOutline, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(modifier = Modifier.width(8.dp))
-                        Text("پاک کردن تاریخچه بازی‌ها ($gameRecordsCount)")
+                        Text("پاک کردن تاریخچه بازی‌ها ($gameRecordsCount)".toPersianDigits())
                     }
                 }
             }

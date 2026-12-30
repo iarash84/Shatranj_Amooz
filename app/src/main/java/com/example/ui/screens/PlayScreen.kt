@@ -105,6 +105,7 @@ import com.example.ui.BoardArrow
 import com.example.ui.GameSummary
 import com.example.ui.GameUiState
 import com.example.ui.PendingPromotion
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessBoardView
 import com.example.ui.components.ChessPieceGraphic
 import com.example.ui.theme.GradeBestColor
@@ -211,7 +212,7 @@ fun PlayScreen(
                         color = MaterialTheme.colorScheme.primaryContainer
                     ) {
                         Text(
-                            text = "سطح ${state.difficulty.persianTitle}",
+                            text = "سطح ${state.difficulty.persianTitle}".toPersianDigits(),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)
@@ -236,7 +237,7 @@ fun PlayScreen(
                                     modifier = Modifier.size(16.dp)
                                 )
                                 Text(
-                                    text = if (state.gameScore > 0) "+${state.gameScore}" else "${state.gameScore}",
+                                    text = (if (state.gameScore > 0) "+${state.gameScore}" else "${state.gameScore}").toPersianDigits(),
                                     style = MaterialTheme.typography.labelLarge,
                                     fontWeight = FontWeight.Bold,
                                     color = scoreColor
@@ -330,12 +331,12 @@ fun PlayScreen(
                             verticalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
                             Text(
-                                text = "نمایش موقعیت قبل: حرکت پیشنهادی ${missed.bestDescription} (${missed.bestSan})",
+                                text = "نمایش موقعیت قبل: حرکت پیشنهادی ${missed.bestDescription} (${missed.bestSan})".toPersianDigits(),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer
                             )
                             Text(
-                                text = "چرا بهتر بود؟ ${missed.bestReason}",
+                                text = "چرا بهتر بود؟ ${missed.bestReason}".toPersianDigits(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.88f)
                             )
@@ -372,7 +373,7 @@ fun PlayScreen(
 
             // Opponent Bar
             PlayerInfoStrip(
-                name = "حریف هوشمند (${state.difficulty.persianTitle})",
+                name = "حریف هوشمند (${state.difficulty.persianTitle})".toPersianDigits(),
                 color = opponentColor,
                 isTurnActive = state.board.turn == opponentColor && (state.status == GameStatus.PLAYING || state.status == GameStatus.CHECK),
                 isThinking = state.isEngineThinking,
@@ -429,7 +430,7 @@ fun PlayScreen(
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text(
-                                    text = if (toast.pointsDelta >= 0) "+${toast.pointsDelta}" else "${toast.pointsDelta}",
+                                    text = (if (toast.pointsDelta >= 0) "+${toast.pointsDelta}" else "${toast.pointsDelta}").toPersianDigits(),
                                     fontFamily = JetBrainsMonoFontFamily,
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 14.sp,
@@ -443,7 +444,7 @@ fun PlayScreen(
 
             // Player Bar
             PlayerInfoStrip(
-                name = "شما (${state.playerColor.persianName})",
+                name = "شما (${state.playerColor.persianName})".toPersianDigits(),
                 color = state.playerColor,
                 isTurnActive = state.board.turn == state.playerColor && (state.status == GameStatus.PLAYING || state.status == GameStatus.CHECK),
                 isThinking = false,
@@ -478,7 +479,7 @@ fun PlayScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Text(
-                                text = "مرور بازی • حرکت $safeReviewIdx از ${state.moveHistory.size}",
+                                text = "مرور بازی • حرکت $safeReviewIdx از ${state.moveHistory.size}".toPersianDigits(),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.primary,
                                 fontWeight = FontWeight.Bold
@@ -503,20 +504,20 @@ fun PlayScreen(
                                     verticalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Text(
-                                        text = "${reviewAnalysis.grade.symbol} ${reviewAnalysis.grade.persianLabel} (${reviewAnalysis.playedSan}) • امتیاز: ${if (reviewAnalysis.pointsDelta >= 0) "+${reviewAnalysis.pointsDelta}" else "${reviewAnalysis.pointsDelta}"}",
+                                        text = "${reviewAnalysis.grade.symbol} ${reviewAnalysis.grade.persianLabel} (${reviewAnalysis.playedSan}) • امتیاز: ${if (reviewAnalysis.pointsDelta >= 0) "+${reviewAnalysis.pointsDelta}" else "${reviewAnalysis.pointsDelta}"}".toPersianDigits(),
                                         style = MaterialTheme.typography.labelLarge,
                                         color = gColor,
                                         fontWeight = FontWeight.Bold
                                     )
                                     if (reviewAnalysis.grade.isMissedOpportunity) {
                                         Text(
-                                            text = "بهتر بود: ${reviewAnalysis.bestPersianDescription} (${reviewAnalysis.bestSan})",
+                                            text = "بهتر بود: ${reviewAnalysis.bestPersianDescription} (${reviewAnalysis.bestSan})".toPersianDigits(),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
                                     }
                                     Text(
-                                        text = "دلیل: ${reviewAnalysis.bestReason}",
+                                        text = "دلیل: ${reviewAnalysis.bestReason}".toPersianDigits(),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant
                                     )
@@ -524,7 +525,7 @@ fun PlayScreen(
                             }
                         } else if (reviewRecord != null) {
                             Text(
-                                text = "حرکت ${reviewRecord.moveNumber} (${reviewRecord.color.persianName}): ${reviewRecord.san}",
+                                text = "حرکت ${reviewRecord.moveNumber} (${reviewRecord.color.persianName}): ${reviewRecord.san}".toPersianDigits(),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -655,7 +656,7 @@ fun PlayScreen(
                                 modifier = Modifier.size(18.dp)
                             )
                             Text(
-                                text = "${stringResource(R.string.missed_log_title)} (${state.missedOpportunities.size})",
+                                text = "${stringResource(R.string.missed_log_title)} (${state.missedOpportunities.size})".toPersianDigits(),
                                 style = MaterialTheme.typography.titleSmall,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -676,12 +677,12 @@ fun PlayScreen(
                                 ) {
                                     Column(modifier = Modifier.weight(1f)) {
                                         Text(
-                                            text = "حرکت ${missed.moveNumber}: بازی کردی ${missed.playedSan}",
+                                            text = "حرکت ${missed.moveNumber}: بازی کردی ${missed.playedSan}".toPersianDigits(),
                                             style = MaterialTheme.typography.labelMedium,
                                             color = gradeColor(missed.grade)
                                         )
                                         Text(
-                                            text = "بهتر بود: ${missed.bestDescription} (${missed.bestSan})",
+                                            text = "بهتر بود: ${missed.bestDescription} (${missed.bestSan})".toPersianDigits(),
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurface
                                         )
@@ -825,12 +826,12 @@ private fun MissedMoveNotificationCard(
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     Text(
-                        text = "${stringResource(R.string.you_could_play)} ${missed.bestDescription} (${missed.bestSan})",
+                        text = "${stringResource(R.string.you_could_play)} ${missed.bestDescription} (${missed.bestSan})".toPersianDigits(),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer
                     )
                     Text(
-                        text = "چرا بهتر بود؟ ${missed.bestReason}",
+                        text = "چرا بهتر بود؟ ${missed.bestReason}".toPersianDigits(),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSecondaryContainer.copy(alpha = 0.85f)
                     )
@@ -973,7 +974,7 @@ private fun PlayerInfoStrip(
                             }
                             if (materialDiff > 0) {
                                 Text(
-                                    text = "+$materialDiff",
+                                    text = "+$materialDiff".toPersianDigits(),
                                     fontFamily = JetBrainsMonoFontFamily,
                                     fontSize = 11.sp,
                                     fontWeight = FontWeight.Bold,
@@ -1016,7 +1017,7 @@ private fun EvaluationBar(evalWhiteCp: Int) {
         animationSpec = spring(stiffness = 220f),
         label = "eval_bar"
     )
-    val evalText = ChessEngine.formatEvalText(evalWhiteCp)
+    val evalText = ChessEngine.formatEvalText(evalWhiteCp).toPersianDigits()
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(
@@ -1086,7 +1087,7 @@ private fun MoveHistoryStrip(moves: List<MoveRecord>) {
                     ) {
                         if (record.color == PieceColor.WHITE) {
                             Text(
-                                text = "${record.moveNumber}.",
+                                text = "${record.moveNumber}.".toPersianDigits(),
                                 fontFamily = JetBrainsMonoFontFamily,
                                 fontSize = 11.sp,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -1365,7 +1366,7 @@ private fun SummaryMetricBox(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text(
-                text = value,
+                text = value.toPersianDigits(),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = color
@@ -1399,7 +1400,7 @@ private fun GradeCountRow(label: String, count: Int, color: Color) {
             Text(text = label, style = MaterialTheme.typography.bodySmall)
         }
         Text(
-            text = "$count",
+            text = "$count".toPersianDigits(),
             fontFamily = JetBrainsMonoFontFamily,
             fontWeight = FontWeight.Bold,
             fontSize = 13.sp,

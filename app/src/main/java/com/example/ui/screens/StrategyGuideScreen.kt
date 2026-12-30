@@ -73,6 +73,7 @@ import com.example.chess.StrategyLesson
 import com.example.chess.StrategyTier
 import com.example.data.BoardTheme
 import com.example.ui.BoardArrow
+import com.example.ui.toPersianDigits
 import com.example.ui.components.ChessBoardView
 import com.example.ui.theme.GradeBestColor
 import com.example.ui.theme.GradeBlunderColor
@@ -172,7 +173,7 @@ fun StrategyGuideScreen(
                     ) {
                         Icon(Icons.Filled.Star, contentDescription = null, tint = StrategyGold, modifier = Modifier.size(16.dp))
                         Text(
-                            text = "$completedCount از $totalCount",
+                            text = "$completedCount از $totalCount".toPersianDigits(),
                             style = MaterialTheme.typography.labelLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimaryContainer
@@ -233,7 +234,7 @@ fun StrategyGuideScreen(
                                 .clip(RoundedCornerShape(4.dp))
                         )
                         Text(
-                            text = if (completedCount == totalCount) "تبریک! همه‌ی اصول استراتژی را کامل کردی!" else "$completedCount درس از $totalCount تکمیل شده",
+                            text = (if (completedCount == totalCount) "تبریک! همه‌ی اصول استراتژی را کامل کردی!" else "$completedCount درس از $totalCount تکمیل شده").toPersianDigits(),
                             style = MaterialTheme.typography.labelSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
@@ -274,7 +275,7 @@ fun StrategyGuideScreen(
                                 color = if (selected) Color.White else MaterialTheme.colorScheme.onSurface
                             )
                             Text(
-                                text = "$tierDone از ${tierList.size}",
+                                text = "$tierDone از ${tierList.size}".toPersianDigits(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = if (selected) Color.White.copy(alpha = 0.9f) else MaterialTheme.colorScheme.onSurfaceVariant
                             )
@@ -325,7 +326,7 @@ fun StrategyGuideScreen(
                                     Icon(Icons.Filled.CheckCircle, contentDescription = "تکمیل شده", tint = GradeBestColor, modifier = Modifier.size(24.dp))
                                 } else {
                                     Text(
-                                        text = "${idx + 1}",
+                                        text = "${idx + 1}".toPersianDigits(),
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.Bold,
                                         color = accent
@@ -759,7 +760,7 @@ private fun ActiveStrategyLessonView(
                         Row(verticalAlignment = Alignment.Top, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                             Surface(shape = CircleShape, color = accent.copy(alpha = 0.16f), modifier = Modifier.size(26.dp)) {
                                 Box(contentAlignment = Alignment.Center) {
-                                    Text("${idx + 1}", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = accent)
+                                    Text("${idx + 1}".toPersianDigits(), style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = accent)
                                 }
                             }
                             Text(text = p, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurface, modifier = Modifier.weight(1f))
