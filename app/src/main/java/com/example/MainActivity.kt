@@ -43,6 +43,9 @@ import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -56,6 +59,7 @@ import com.example.data.AppThemeMode
 import com.example.ui.AppTab
 import com.example.ui.ChessViewModel
 import com.example.ui.toPersianDigits
+import com.example.ui.screens.AboutScreen
 import com.example.ui.screens.HomeScreen
 import com.example.ui.screens.PieceGuideScreen
 import com.example.ui.screens.PlayScreen
@@ -112,9 +116,10 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
     val gameRecords by viewModel.gameRecords.collectAsStateWithLifecycle()
     val puzzleProgress by viewModel.puzzleProgress.collectAsStateWithLifecycle()
     val gamificationState by viewModel.gamificationState.collectAsStateWithLifecycle()
+    var isAboutOpen by remember { mutableStateOf(false) }
 
     // Handle back button on secondary tabs to return to Home cleanly
-    val hasSubScreenBack = puzzleState.isPieceGuideOpen || puzzleState.isStrategyGuideOpen ||
+    val hasSubScreenBack = isAboutOpen || puzzleState.isPieceGuideOpen || puzzleState.isStrategyGuideOpen ||
         (currentTab == AppTab.PUZZLES && (puzzleState.activePuzzle != null || puzzleState.activeLesson != null)) ||
         (currentTab == AppTab.PLAY && gameState.isReviewMode)
     BackHandler(enabled = currentTab != AppTab.HOME && !hasSubScreenBack) {
@@ -141,7 +146,10 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                             val selected = currentTab == dest.tab
                             NavigationBarItem(
                                 selected = selected,
-                                onClick = { viewModel.selectTab(dest.tab) },
+                                onClick = {
+                                    isAboutOpen = false
+                                    viewModel.selectTab(dest.tab)
+                                },
                                 icon = {
                                     if (dest.tab == AppTab.STATS && gamificationState.claimableCount > 0) {
                                         BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}".toPersianDigits()) } }) {
@@ -182,7 +190,10 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                             val selected = currentTab == dest.tab
                             NavigationRailItem(
                                 selected = selected,
-                                onClick = { viewModel.selectTab(dest.tab) },
+                                onClick = {
+                                    isAboutOpen = false
+                                    viewModel.selectTab(dest.tab)
+                                },
                                 icon = {
                                     if (dest.tab == AppTab.STATS && gamificationState.claimableCount > 0) {
                                         BadgedBox(badge = { Badge { Text("${gamificationState.claimableCount}".toPersianDigits()) } }) {
@@ -206,7 +217,12 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                     VerticalDivider(thickness = 1.dp, color = MaterialTheme.colorScheme.outlineVariant)
                 }
 
-                if (puzzleState.isPieceGuideOpen) {
+                if (isAboutOpen) {
+                    AboutScreen(
+                        onBack = { isAboutOpen = false },
+                        modifier = Modifier.weight(1f)
+                    )
+                } else if (puzzleState.isPieceGuideOpen) {
                     PieceGuideScreen(
                         boardTheme = gameState.boardTheme,
                         soundEnabled = gameState.soundEnabled,
@@ -321,7 +337,8 @@ fun ShatranjAmuzApp(viewModel: ChessViewModel = viewModel()) {
                                 onToggleScoring = viewModel::toggleScoringMode,
                                 onToggleMissedAlerts = viewModel::toggleMissedAlerts,
                                 onResetAppearance = viewModel::resetAppearanceSettings,
-                                onClearHistory = viewModel::clearHistory
+                                onClearHistory = viewModel::clearHistory,
+                                onOpenAbout = { isAboutOpen = true }
                             )
                         }
                     }

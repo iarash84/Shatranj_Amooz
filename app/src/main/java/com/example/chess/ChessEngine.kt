@@ -315,17 +315,22 @@ object ChessEngine {
             return only to score
         }
 
-        // Guarantee at least depth 3 on every level; deepen to depth 4 on ADVANCED/MASTER under a budget.
-        val guaranteedDepth = maxOf(3, level.searchDepth)
+        // The hint must out-calculate the opponent AI: guarantee at least one ply deeper than
+        // the AI's own search, then keep deepening under a time budget so the hint always
+        // recommends a move that is at least as strong as the AI's reply.
+        val guaranteedDepth = maxOf(3, level.searchDepth + 1)
         val targetDepth = when (level) {
-            DifficultyLevel.MASTER -> maxOf(4, level.searchDepth + 1)
-            DifficultyLevel.ADVANCED -> maxOf(4, level.searchDepth + 1)
-            else -> guaranteedDepth
+            DifficultyLevel.MASTER -> 6
+            DifficultyLevel.ADVANCED -> 5
+            DifficultyLevel.CLUB -> 5
+            DifficultyLevel.CASUAL -> 4
+            DifficultyLevel.BEGINNER -> 4
         }
         val extraTimeBudgetMs = when (level) {
-            DifficultyLevel.MASTER -> 1800L
-            DifficultyLevel.ADVANCED -> 1200L
-            else -> 700L
+            DifficultyLevel.MASTER -> 3000L
+            DifficultyLevel.ADVANCED -> 2200L
+            DifficultyLevel.CLUB -> 1400L
+            else -> 900L
         }
 
         val ctx = SearchContext()

@@ -83,6 +83,7 @@ fun SettingsScreen(
     onToggleMissedAlerts: (Boolean) -> Unit,
     onResetAppearance: () -> Unit,
     onClearHistory: () -> Unit,
+    onOpenAbout: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     var confirmClearHistory by remember { mutableStateOf(false) }
@@ -388,7 +389,32 @@ fun SettingsScreen(
                 }
             }
 
-            // 6. About Footer Card
+            // 6. About Section Card
+            SettingsSectionCard(
+                icon = Icons.Filled.Info,
+                title = "درباره برنامه"
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    Text(
+                        text = "هدف برنامه، امکانات آن و اینکه چرا رایگان است",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    OutlinedButton(
+                        onClick = onOpenAbout,
+                        shape = RoundedCornerShape(14.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(48.dp)
+                            .testTag("settings_open_about")
+                    ) {
+                        Icon(Icons.Filled.Info, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text("درباره شطرنج‌آموز")
+                    }
+                }
+            }
+
             Surface(
                 shape = RoundedCornerShape(16.dp),
                 color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.72f),
@@ -407,7 +433,7 @@ fun SettingsScreen(
                         modifier = Modifier.size(18.dp)
                     )
                     Text(
-                        text = "${stringResource(R.string.app_name)} • نسخه ۱.۰ • آموزش و بازی کاملاً آفلاین",
+                        text = "${stringResource(R.string.app_name)} • نسخه ۱.۱.۸ • آموزش و بازی کاملاً آفلاین",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
